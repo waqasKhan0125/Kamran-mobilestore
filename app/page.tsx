@@ -99,6 +99,7 @@ export default function Home() {
   const [toast, setToast] = useState("");
   const [checkout, setCheckout] = useState(false);
   const [lang, setLang] = useState<Lang>("en");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const t = T[lang];
   const [countdown, setCountdown] = useState("");
   const [form, setForm] = useState({ name: "", phone: "", city: "", address: "" });
