@@ -275,6 +275,41 @@ export default function Home() {
         <span className="flash-off">UP TO -36%</span>
       </div>
 
+      
+      <section className="bento reveal">
+        <h2>{lang === "ur" ? "نمایاں خصوصیات" : "Highlights"}</h2>
+        <div className="bento-grid">
+          <a className="bento-card large" href="#products">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1100&q=80" alt="" />
+            <span>{lang === "ur" ? "جدید اسمارٹ فونز" : "Latest Smartphones"}</span><i>↓</i>
+          </a>
+          <a className="bento-card large" href="#products">
+            <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=1100&q=80" alt="" />
+            <span>{lang === "ur" ? "ایئربڈز اور آڈیو" : "Earbuds & Audio"}</span><i>↓</i>
+          </a>
+          <a className="bento-card" href="#products">
+            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80" alt="" />
+            <span>{lang === "ur" ? "اسمارٹ واچ" : "Smart Watches"}</span><i>↓</i>
+          </a>
+          <a className="bento-card" href="#products">
+            <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=80" alt="" />
+            <span>{lang === "ur" ? "فاسٹ چارجنگ" : "Fast Charging"}</span><i>↓</i>
+          </a>
+          <a className="bento-card" href="#products">
+            <img src="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=800&q=80" alt="" />
+            <span>{lang === "ur" ? "کور اور لوازمات" : "Covers & More"}</span><i>↓</i>
+          </a>
+        </div>
+        <div className="stats-row">
+          <div><b>120Hz</b><span>{lang === "ur" ? "ڈسپلے" : "Display"}</span></div>
+          <div><b>5000mAh</b><span>{lang === "ur" ? "بیٹری" : "Battery"}</span></div>
+          <div><b>200MP</b><span>{lang === "ur" ? "کیمرہ" : "Camera"}</span></div>
+          <div><b>65W</b><span>{lang === "ur" ? "فاسٹ چارج" : "Fast Charge"}</span></div>
+        </div>
+      </section>
+
+      <div className="chapter" aria-hidden="true">{lang === "ur" ? "اسٹور" : "Store"}</div>
+
       <section className="cats">
         {CATEGORIES.map((c) => (
           <button
@@ -352,6 +387,12 @@ export default function Home() {
       </section>
 
       <footer>
+        <div className="footer-cols">
+          <div><h4>{lang === "ur" ? "موبائل" : "Mobiles"}</h4><a href="#products">Samsung</a><a href="#products">Redmi</a><a href="#products">iPhone</a><a href="#products">Infinix</a></div>
+          <div><h4>{lang === "ur" ? "لوازمات" : "Accessories"}</h4><a href="#products">Earbuds</a><a href="#products">Smart Watches</a><a href="#products">Chargers</a><a href="#products">Covers</a></div>
+          <div><h4>{lang === "ur" ? "مدد" : "Support"}</h4><a href={`https://wa.me/${WHATSAPP}`}>WhatsApp</a><a href="mailto:muhammadwaqasmahsood@gmail.com">Email</a><a href="#products">{lang === "ur" ? "ڈیلیوری" : "Delivery"}</a><a href="#products">{lang === "ur" ? "تبدیلی" : "Replacement"}</a></div>
+          <div><h4>Kamran Mobile Store</h4><a href="#products">{lang === "ur" ? "ہمارے بارے میں" : "About"}</a><a href="#products">{lang === "ur" ? "آفرز" : "Offers"}</a><a href={`https://wa.me/${WHATSAPP}`}>{lang === "ur" ? "رابطہ" : "Contact"}</a></div>
+        </div>
         <p><b>Kamran Mobile Store</b> · Pakistan</p>
         <p>
           WhatsApp: <a href={`https://wa.me/${WHATSAPP}`}>0332 9247214</a> · Email:{" "}

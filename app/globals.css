@@ -304,3 +304,91 @@ footer{line-height:1.7}
 ::selection{background:#facc15;color:#052e22}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- OPPO-inspired professional redesign ---------- */
+:root{--ink:#111;--azure:#009fe8;--sky:#5db9ec;--ice:#e9f7fd;--gray:#555}
+body{background:#fff;color:#111}
+.topbar{background:#111;color:#fff;font-weight:500}
+.header{background:rgba(255,255,255,.88);border-bottom:1px solid #eee;backdrop-filter:blur(18px);color:#111}
+.logo{font-weight:600;letter-spacing:-.02em}
+.logo span{background:#111;color:#fff;transform:none;border-radius:8px}
+.search input{background:#f2f2f2;border:1px solid transparent;color:#111}
+.search input::placeholder{color:#999}
+.search input:focus{background:#fff;border-color:#ddd;box-shadow:0 0 0 4px rgba(0,159,232,.12)}
+.lang-toggle{background:#f2f2f2;border-color:#e5e5e5}
+.lang-toggle button{color:#555;font-weight:600}
+.lang-toggle button.on{background:#111;color:#fff}
+.cart-btn{background:#111;color:#fff;box-shadow:none;font-weight:600}
+.cart-btn em{border-color:#fff}
+.hero{background:linear-gradient(180deg,#fff 0%,#eef9fe 55%,#dff3fc 100%);max-width:none;
+  padding:96px clamp(20px,11vw,210px) 90px;min-height:88vh}
+.hero::before{background:#bfe9fb;opacity:.55}
+.hero::after{background:#d8f2fd;opacity:.6}
+.kicker{color:var(--azure);letter-spacing:.04em;text-transform:none;font-size:1.05rem;font-weight:600}
+h1{font-weight:600;font-size:clamp(2.9rem,5.6vw,4.4rem);letter-spacing:-.025em;line-height:1.06;color:#111}
+h1 span{background:none;-webkit-text-fill-color:var(--azure);color:var(--azure);animation:none}
+.lead{color:#555;font-size:1.16rem;font-weight:400;max-width:480px}
+.btn{box-shadow:none;font-weight:600;border-radius:999px;padding:14px 28px}
+.btn.gold{background:#111;color:#fff}
+.btn.ghost{background:#f2f2f2;color:#111}
+.btn::after{display:none}
+.trust{color:#555;font-weight:500}
+.hero-img{border:0;border-radius:32px;box-shadow:0 40px 80px rgba(0,80,120,.22)}
+.hero-price{background:#fff;color:#111;box-shadow:0 18px 40px rgba(0,60,90,.16);transform:none}
+.hero-price s{color:#999}
+.hero-art .float{background:rgba(255,255,255,.72);border:0;backdrop-filter:blur(14px);box-shadow:0 16px 36px rgba(0,60,90,.14)}
+.flash{justify-content:center;padding-top:34px;color:#111}
+.flash b{background:var(--azure);box-shadow:none;animation:none}
+.flash-off{color:var(--azure)}
+.bento{background:linear-gradient(180deg,#eef9fe,#fff);max-width:none;padding:70px clamp(18px,4vw,70px) 30px}
+.bento h2{text-align:center;font-weight:600;font-size:clamp(2rem,4vw,2.7rem);margin-bottom:38px}
+.bento-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;max-width:1440px;margin:0 auto}
+.bento-card{position:relative;background:#fff;border-radius:28px;padding:10px;overflow:hidden;display:block;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.bento-card:hover{transform:translateY(-5px)}
+.bento-card.large{grid-column:span 3}
+.bento-card:not(.large){grid-column:span 2}
+.bento-card img{width:100%;height:320px;object-fit:cover;border-radius:20px;display:block;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.bento-card:not(.large) img{height:250px}
+.bento-card:hover img{transform:scale(1.05)}
+.bento-card span{position:absolute;top:34px;left:38px;font-size:1.55rem;font-weight:600;letter-spacing:-.02em;color:#111;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);padding:8px 16px;border-radius:14px}
+.bento-card i{position:absolute;right:30px;bottom:30px;width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-style:normal;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.stats-row{max-width:1120px;margin:64px auto 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats-row b{display:block;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:600;color:#111;letter-spacing:-.03em}
+.stats-row span{color:#888;font-size:.92rem}
+.chapter{text-align:center;font-size:clamp(4.5rem,13vw,11rem);font-weight:600;letter-spacing:-.04em;color:var(--azure);line-height:1;padding:90px 0 10px}
+.cats{position:sticky;top:64px;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);max-width:none;padding:16px clamp(20px,5vw,70px);border-block:1px solid #f0f0f0}
+.cat{background:#f2f2f2;color:#333;border:0;font-weight:500;padding:10px 20px}
+.cat.active{background:#111;color:#fff}
+.cats select{background:#f2f2f2;color:#111;font-weight:500}
+.grid{max-width:1320px;padding-top:44px}
+.card{background:#fff;border:1px solid #f0f0f0;box-shadow:0 4px 24px rgba(0,40,70,.05)}
+.card:hover{box-shadow:0 24px 48px rgba(0,40,70,.12)}
+.card-cat{color:var(--azure)}
+.price{color:#111}
+.rating{color:#f59e0b}
+.why,.testimonials{max-width:1120px}
+.why h2,.testimonials h2,.newsletter h2{font-weight:600}
+.why-grid>div{background:#f7fbfd;border:0;box-shadow:none}
+.why-grid>div:hover{box-shadow:0 20px 40px rgba(0,60,90,.1)}
+.why-grid p,.testimonials p{color:#666}
+.newsletter{background:linear-gradient(180deg,#eef9fe,#dff3fc);border:0}
+.newsletter p{color:#555}
+footer{background:#000;color:#999;border:0;text-align:left;padding:64px clamp(20px,6vw,90px) 40px}
+.footer-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;max-width:1320px;margin:0 auto 44px}
+.footer-cols h4{color:#fff;font-weight:600;font-size:1rem;margin-bottom:16px}
+.footer-cols a{display:block;color:#999;line-height:2.3;font-size:.92rem;font-weight:400;transition:color .25s}
+.footer-cols a:hover{color:#fff}
+footer p{text-align:center}
+footer a{color:#ccc}
+.modal,.drawer{background:#fff}
+.toast{background:#111;color:#fff}
+::selection{background:var(--azure);color:#fff}
+@media (max-width:900px){
+  .hero{padding:64px 22px 70px;min-height:auto;text-align:left}
+  .lead{margin-inline:0}.hero-actions,.trust{justify-content:flex-start}
+  .bento-card.large,.bento-card:not(.large){grid-column:span 6}
+  .bento-card img{height:240px}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .footer-cols{grid-template-columns:repeat(2,1fr)}
+  .cats{top:104px}
+}
