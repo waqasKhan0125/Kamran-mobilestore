@@ -24,7 +24,7 @@ const T = {
     trust: ["✅ PTA Approved", "🚚 Fast Delivery", "💵 Cash on Delivery", "↩️ 7-Day Replacement"],
     cats: { All: "🛍️ All", Mobiles: "Mobiles", Earbuds: "Earbuds", Watches: "Watches", Chargers: "Chargers", Covers: "Covers" },
     sortPopular: "Most popular", sortLow: "Price: low → high", sortHigh: "Price: high → low", sortRating: "Rating",
-    addCart: "{t.addCart}",
+    addCart: "🛒 Add to Cart",
     reviews: "reviews",
     empty: "No product found — try a different search 🔍",
     flash: "⚡ Flash Sale ends in",
