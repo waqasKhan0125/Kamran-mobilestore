@@ -105,6 +105,8 @@ export default function Home() {
 
   useEffect(() => {
     try {
+      const savedTheme = localStorage.getItem("kms-theme");
+      if (savedTheme === "dark") setTheme("dark");
       const saved = localStorage.getItem("kms-cart");
       if (saved) setCart(JSON.parse(saved));
     } catch {}
@@ -185,7 +187,7 @@ export default function Home() {
       (i) => `• ${i.product.name} × ${i.qty} = ${formatRs(i.product.price * i.qty)}`
     );
     const msg = [
-      "Assalam-o-Alaikum! Mujhe Kamran Mobile Store se order karna hai:",
+      "Hello! I would like to order from Kamran Mobile Store:",
       "",
       ...lines,
       "",
@@ -202,7 +204,7 @@ export default function Home() {
   };
 
   return (
-    <main dir={lang === "ur" ? "rtl" : "ltr"} className={lang === "ur" ? "urdu" : ""}>
+    <main dir={lang === "ur" ? "rtl" : "ltr"} data-theme={theme} className={lang === "ur" ? "urdu" : ""}>
       <div className="topbar">
         🚚 {t.topbar}
       </div>
@@ -243,7 +245,7 @@ export default function Home() {
             <a className="btn gold" href="#products">{t.shop}</a>
             <a
               className="btn ghost"
-              href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Assalam-o-Alaikum! Mujhe mobile ke baray me maloomat chahiye.")}`}
+              href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello! I need information about a mobile.")}`}
               target="_blank"
               rel="noreferrer"
             >
@@ -372,16 +374,16 @@ export default function Home() {
       <section className="testimonials reveal">
         <h2>{t.testimonials}</h2>
         <div className="why-grid">
-          <div><span>⭐⭐⭐⭐⭐</span><p>"Phone bilkul original mila, delivery 2 din me ho gayi. Price bhi market se kam thi."</p><h3>— Ahmed, Lahore</h3></div>
-          <div><span>⭐⭐⭐⭐⭐</span><p>"Earbuds ki quality zabardast hai, WhatsApp par order karna bohat asaan tha."</p><h3>— Fatima, Karachi</h3></div>
-          <div><span>⭐⭐⭐⭐⭐</span><p>"Cash on delivery ki wajah se bharosa hua. Ab accessories yahin se leta hoon."</p><h3>— Bilal, Islamabad</h3></div>
+          <div><span>⭐⭐⭐⭐⭐</span><p>"The phone was 100% original and delivered in 2 days. Price was lower than the market."</p><h3>— Ahmed, Lahore</h3></div>
+          <div><span>⭐⭐⭐⭐⭐</span><p>"Excellent earbuds quality, and ordering on WhatsApp was very easy."</p><h3>— Fatima, Karachi</h3></div>
+          <div><span>⭐⭐⭐⭐⭐</span><p>"Cash on delivery built my trust. Now I buy all accessories from here."</p><h3>— Bilal, Islamabad</h3></div>
         </div>
       </section>
 
       <section className="newsletter reveal">
         <h2>{t.newsletter}</h2>
         <p>{t.newsletterSub}</p>
-        <a className="btn gold" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Assalam-o-Alaikum! Mujhe Kamran Mobile Store ki offers chahiye.")}`} target="_blank" rel="noreferrer">
+        <a className="btn gold" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello! Please send me Kamran Mobile Store offers.")}`} target="_blank" rel="noreferrer">
           💬 {t.subscribe}
         </a>
       </section>
@@ -467,7 +469,7 @@ export default function Home() {
                   <p><span>{t.delivery}</span><b>{delivery === 0 ? t.free : formatRs(delivery)}</b></p>
                   {delivery > 0 && (
                     <p className="hint">
-                      Aur {formatRs(FREE_DELIVERY_OVER - subtotal)} ka order karo, delivery FREE!
+                      Add {formatRs(FREE_DELIVERY_OVER - subtotal)} more for FREE delivery!
                     </p>
                   )}
                   <p className="grand"><span>{t.total}</span><b>{formatRs(total)}</b></p>

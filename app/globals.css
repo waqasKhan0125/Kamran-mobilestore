@@ -392,3 +392,45 @@ footer a{color:#ccc}
   .footer-cols{grid-template-columns:repeat(2,1fr)}
   .cats{top:104px}
 }
+
+/* ---------- dark / light mode + smoothness ---------- */
+main{transition:background-color .6s ease,color .6s ease}
+.theme-toggle{width:44px;height:44px;border-radius:50%;border:1px solid #e5e5e5;background:#f2f2f2;font-size:1.1rem;cursor:pointer;transition:transform .4s cubic-bezier(.22,1,.36,1),background .4s}
+.theme-toggle:hover{transform:rotate(20deg) scale(1.08)}
+.header,.card,.why-grid>div,.bento-card,.cat,.search input,.btn,.lang-toggle,.cats,footer,.modal,.drawer{
+  transition:background-color .55s ease,color .55s ease,border-color .55s ease,transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+main[data-theme="dark"]{background:#0a0f14;color:#e8eef4}
+main[data-theme="dark"] .header{background:rgba(10,15,20,.86);border-bottom-color:#1c2733;color:#e8eef4}
+main[data-theme="dark"] .logo span{background:#fff;color:#111}
+main[data-theme="dark"] .search input{background:#16202b;color:#e8eef4}
+main[data-theme="dark"] .search input:focus{background:#1b2836;border-color:#2a3a4a}
+main[data-theme="dark"] .lang-toggle{background:#16202b;border-color:#243242}
+main[data-theme="dark"] .lang-toggle button{color:#9fb3c8}
+main[data-theme="dark"] .lang-toggle button.on{background:#fff;color:#111}
+main[data-theme="dark"] .theme-toggle{background:#16202b;border-color:#243242}
+main[data-theme="dark"] .cart-btn{background:#fff;color:#111}
+main[data-theme="dark"] .hero{background:linear-gradient(180deg,#0a0f14,#0d1b28 60%,#0a2536)}
+main[data-theme="dark"] h1,main[data-theme="dark"] h2,main[data-theme="dark"] h3{color:#f2f7fb}
+main[data-theme="dark"] .lead,main[data-theme="dark"] .trust{color:#a9bccf}
+main[data-theme="dark"] .btn.gold{background:#009fe8;color:#fff}
+main[data-theme="dark"] .btn.ghost{background:#16202b;color:#e8eef4}
+main[data-theme="dark"] .bento{background:linear-gradient(180deg,#0d1b28,#0a0f14)}
+main[data-theme="dark"] .bento-card{background:#111c28}
+main[data-theme="dark"] .bento-card span{background:rgba(10,18,26,.8);color:#f2f7fb}
+main[data-theme="dark"] .stats-row b{color:#f2f7fb}
+main[data-theme="dark"] .cats{background:rgba(10,15,20,.86);border-color:#1c2733}
+main[data-theme="dark"] .cat{background:#16202b;color:#c7d6e6}
+main[data-theme="dark"] .cat.active{background:#009fe8;color:#fff}
+main[data-theme="dark"] .cats select{background:#16202b;color:#e8eef4}
+main[data-theme="dark"] .card{background:#101a25;border-color:#1d2b3a;box-shadow:0 4px 24px rgba(0,0,0,.35)}
+main[data-theme="dark"] .card:hover{box-shadow:0 24px 48px rgba(0,0,0,.5)}
+main[data-theme="dark"] .price{color:#fff}
+main[data-theme="dark"] .desc{color:#9fb3c8}
+main[data-theme="dark"] .why-grid>div{background:#101a25}
+main[data-theme="dark"] .why-grid p,main[data-theme="dark"] .testimonials p{color:#9fb3c8}
+main[data-theme="dark"] .newsletter{background:linear-gradient(180deg,#0d1b28,#0a2536)}
+main[data-theme="dark"] .newsletter p{color:#a9bccf}
+main[data-theme="dark"] .modal,main[data-theme="dark"] .drawer{background:#101a25;color:#e8eef4}
+main[data-theme="dark"] .flash{color:#e8eef4}
+main[data-theme="dark"] .hero-price{background:#101a25;color:#fff}
+main[data-theme="dark"] .hero-art .float{background:rgba(16,26,37,.8);color:#e8eef4}
