@@ -8,6 +8,86 @@ const DELIVERY = 250;
 const FREE_DELIVERY_OVER = 5000;
 
 type Cart = Record<number, number>;
+type Lang = "en" | "ur";
+
+const T = {
+  en: {
+    topbar: "FREE delivery on orders over Rs 5,000 · Cash on Delivery available",
+    search: "Search mobiles, earbuds, watches…",
+    cart: "Cart",
+    kicker: "Pakistan's own mobile store",
+    hero1: "Latest mobiles,",
+    hero2: "lowest prices.",
+    lead: "PTA approved phones, earbuds, smart watches and accessories — order from home, pay on delivery.",
+    shop: "Start Shopping ↓",
+    whatsapp: "WhatsApp Us",
+    trust: ["✅ PTA Approved", "🚚 Fast Delivery", "💵 Cash on Delivery", "↩️ 7-Day Replacement"],
+    cats: { All: "🛍️ All", Mobiles: "Mobiles", Earbuds: "Earbuds", Watches: "Watches", Chargers: "Chargers", Covers: "Covers" },
+    sortPopular: "Most popular", sortLow: "Price: low → high", sortHigh: "Price: high → low", sortRating: "Rating",
+    addCart: "{t.addCart}",
+    reviews: "reviews",
+    empty: "No product found — try a different search 🔍",
+    flash: "⚡ Flash Sale ends in",
+    why: "Why Kamran Mobile Store?",
+    whyCards: [
+      ["✅", "PTA Approved", "Every phone with official warranty and PTA approval."],
+      ["💵", "Cash on Delivery", "Check the product first, then pay. Zero risk."],
+      ["🚚", "Fast Delivery", "2-3 days across Pakistan, free over Rs 5,000."],
+      ["↩️", "7-Day Replacement", "Any issue? Replacement within 7 days."],
+    ],
+    testimonials: "What customers say",
+    newsletter: "Get offers first!",
+    newsletterSub: "New deals and discounts, straight to your WhatsApp.",
+    subscribe: "Subscribe",
+    yourCart: "🛒 Your Cart",
+    cartEmpty: "Cart is empty — add something 🛍️",
+    subtotal: "Subtotal", delivery: "Delivery", free: "FREE", total: "Total",
+    checkout: "Checkout →",
+    orderWhatsApp: "💬 Order on WhatsApp",
+    cod: "Payment on delivery (Cash on Delivery) 💵",
+    added: "added to cart",
+    fillDetails: "⚠️ Please fill all details first",
+    name: "Your name", phone: "Mobile number (03xx-xxxxxxx)", city: "City", address: "Full address",
+  },
+  ur: {
+    topbar: "5,000 روپے سے زیادہ آرڈر پر مفت ڈیلیوری · کیش آن ڈیلیوری دستیاب",
+    search: "موبائل، ایئربڈز، واچ تلاش کریں…",
+    cart: "ٹوکری",
+    kicker: "پاکستان کا اپنا موبائل اسٹور",
+    hero1: "جدید موبائل،",
+    hero2: "سب سے کم قیمت۔",
+    lead: "پی ٹی اے منظور شدہ فون، ایئربڈز، اسمارٹ واچ اور لوازمات — گھر بیٹھے آرڈر کریں، پیسے ڈیلیوری پر دیں۔",
+    shop: "خریداری شروع کریں ↓",
+    whatsapp: "واٹس ایپ کریں",
+    trust: ["✅ پی ٹی اے منظور شدہ", "🚚 تیز ڈیلیوری", "💵 کیش آن ڈیلیوری", "↩️ 7 دن تبدیلی"],
+    cats: { All: "🛍️ سب", Mobiles: "موبائل", Earbuds: "ایئربڈز", Watches: "واچ", Chargers: "چارجر", Covers: "کور" },
+    sortPopular: "سب سے مقبول", sortLow: "قیمت: کم → زیادہ", sortHigh: "قیمت: زیادہ → کم", sortRating: "ریٹنگ",
+    addCart: "🛒 ٹوکری میں ڈالیں",
+    reviews: "جائزے",
+    empty: "کوئی پروڈکٹ نہیں ملا — تلاش بدل کر دیکھیں 🔍",
+    flash: "⚡ فلیش سیل ختم ہونے میں",
+    why: "کامران موبائل اسٹور کیوں؟",
+    whyCards: [
+      ["✅", "پی ٹی اے منظور شدہ", "ہر فون آفیشل وارنٹی اور پی ٹی اے منظوری کے ساتھ۔"],
+      ["💵", "کیش آن ڈیلیوری", "پہلے پروڈکٹ چیک کریں، پھر پیسے دیں۔ کوئی خطرہ نہیں۔"],
+      ["🚚", "تیز ڈیلیوری", "پورے پاکستان میں 2-3 دن، 5,000 سے زیادہ پر مفت۔"],
+      ["↩️", "7 دن تبدیلی", "کوئی مسئلہ ہو تو 7 دن کے اندر تبدیلی۔"],
+    ],
+    testimonials: "گاہک کیا کہتے ہیں",
+    newsletter: "آفرز سب سے پہلے پائیں!",
+    newsletterSub: "نئی ڈیلز اور ڈسکاؤنٹ، سیدھا آپ کے واٹس ایپ پر۔",
+    subscribe: "شامل ہوں",
+    yourCart: "🛒 آپ کی ٹوکری",
+    cartEmpty: "ٹوکری خالی ہے — کچھ شامل کریں 🛍️",
+    subtotal: "ذیلی کل", delivery: "ڈیلیوری", free: "مفت", total: "کل",
+    checkout: "چیک آؤٹ کریں ←",
+    orderWhatsApp: "💬 واٹس ایپ پر آرڈر کریں",
+    cod: "ادائیگی ڈیلیوری پر ہوگی (کیش آن ڈیلیوری) 💵",
+    added: "ٹوکری میں شامل ہو گیا",
+    fillDetails: "⚠️ پہلے تمام تفصیلات بھریں",
+    name: "آپ کا نام", phone: "موبائل نمبر", city: "شہر", address: "مکمل پتہ",
+  },
+} as const;
 
 export default function Home() {
   const [query, setQuery] = useState("");
@@ -18,6 +98,9 @@ export default function Home() {
   const [selected, setSelected] = useState<Product | null>(null);
   const [toast, setToast] = useState("");
   const [checkout, setCheckout] = useState(false);
+  const [lang, setLang] = useState<Lang>("en");
+  const t = T[lang];
+  const [countdown, setCountdown] = useState("");
   const [form, setForm] = useState({ name: "", phone: "", city: "", address: "" });
 
   useEffect(() => {
@@ -33,6 +116,26 @@ export default function Home() {
     } catch {}
   }, [cart]);
 
+  useEffect(() => {
+    const end = Date.now() + 1000 * 60 * 60 * 9;
+    const iv = setInterval(() => {
+      const d = Math.max(0, end - Date.now());
+      const h = Math.floor(d / 3600000), m = Math.floor((d % 3600000) / 60000), sec = Math.floor((d % 60000) / 1000);
+      setCountdown(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`);
+    }, 1000);
+    return () => clearInterval(iv);
+  }, []);
+
+  useEffect(() => {
+    const els = document.querySelectorAll(".reveal");
+    const ob = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => ob.observe(el));
+    return () => ob.disconnect();
+  }, []);
+
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(""), 2600);
@@ -40,7 +143,7 @@ export default function Home() {
 
   const addToCart = (p: Product) => {
     setCart((c) => ({ ...c, [p.id]: (c[p.id] || 0) + 1 }));
-    showToast(`✅ ${p.name} cart me add ho gaya`);
+    showToast(`✅ ${p.name} ${t.added}`);
   };
 
   const setQty = (id: number, qty: number) =>
@@ -75,7 +178,7 @@ export default function Home() {
 
   const placeOrder = () => {
     if (!form.name || !form.phone || !form.city || !form.address) {
-      showToast("⚠️ Pehle saari details bhar do");
+      showToast(t.fillDetails);
       return;
     }
     const lines = cartItems.map(
@@ -99,9 +202,9 @@ export default function Home() {
   };
 
   return (
-    <main>
+    <main dir={lang === "ur" ? "rtl" : "ltr"} className={lang === "ur" ? "urdu" : ""}>
       <div className="topbar">
-        🚚 Rs 5,000 se zyada order par <b>FREE delivery</b> · Cash on Delivery available
+        🚚 {t.topbar}
       </div>
 
       <header className="header">
@@ -112,52 +215,65 @@ export default function Home() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search mobiles, earbuds, watches…"
+            placeholder={t.search}
             aria-label="Search products"
           />
         </div>
+        <div className="lang-toggle" role="group" aria-label="Language">
+          <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>EN</button>
+          <button className={lang === "ur" ? "on" : ""} onClick={() => setLang("ur")}>اردو</button>
+        </div>
         <button className="cart-btn" onClick={() => setCartOpen(true)}>
-          🛒 Cart {cartCount > 0 && <em>{cartCount}</em>}
+          🛒 {t.cart} {cartCount > 0 && <em>{cartCount}</em>}
         </button>
       </header>
 
       <section className="hero">
         <div>
-          <p className="kicker">Pakistan ka apna mobile store</p>
+          <p className="kicker">{t.kicker}</p>
           <h1>
-            Latest mobiles,
+            {t.hero1}
             <br />
-            <span>sab se kam price.</span>
+            <span>{t.hero2}</span>
           </h1>
           <p className="lead">
-            PTA approved phones, earbuds, smart watches aur accessories — ghar baithe
-            order karo, paisay delivery par do.
+            {t.lead}
           </p>
           <div className="hero-actions">
-            <a className="btn gold" href="#products">Shopping Shuru Karo ↓</a>
+            <a className="btn gold" href="#products">{t.shop}</a>
             <a
               className="btn ghost"
               href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Assalam-o-Alaikum! Mujhe mobile ke baray me maloomat chahiye.")}`}
               target="_blank"
               rel="noreferrer"
             >
-              💬 WhatsApp Karo
+              💬 {t.whatsapp}
             </a>
           </div>
           <div className="trust">
-            <span>✅ PTA Approved</span>
-            <span>🚚 Fast Delivery</span>
-            <span>💵 Cash on Delivery</span>
-            <span>↩️ 7-Day Replacement</span>
+            {t.trust.map((x) => (
+              <span key={x}>{x}</span>
+            ))}
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <div className="phone">📱</div>
+          <img
+            className="hero-img"
+            src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80"
+            alt=""
+          />
           <div className="float f1">🎧</div>
           <div className="float f2">⌚</div>
           <div className="float f3">⚡</div>
+          <div className="hero-price">Rs 4,499 <s>Rs 6,999</s></div>
         </div>
       </section>
+
+      <div className="flash">
+        <span>{t.flash}</span>
+        <b>{countdown || "--:--:--"}</b>
+        <span className="flash-off">UP TO -36%</span>
+      </div>
 
       <section className="cats">
         {CATEGORIES.map((c) => (
@@ -166,21 +282,22 @@ export default function Home() {
             className={category === c ? "cat active" : "cat"}
             onClick={() => setCategory(c)}
           >
-            {c === "All" ? "🛍️ Sab" : c}
+            {t.cats[c]}
           </button>
         ))}
         <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort products">
-          <option value="popular">Sab se popular</option>
-          <option value="low">Price: kam → zyada</option>
-          <option value="high">Price: zyada → kam</option>
-          <option value="rating">Rating</option>
+          <option value="popular">{t.sortPopular}</option>
+          <option value="low">{t.sortLow}</option>
+          <option value="high">{t.sortHigh}</option>
+          <option value="rating">{t.sortRating}</option>
         </select>
       </section>
 
       <section id="products" className="grid">
         {visible.map((p) => (
-          <article className="card" key={p.id}>
+          <article className="card reveal" key={p.id}>
             <button className="thumb" style={{ background: p.gradient }} onClick={() => setSelected(p)}>
+              <img src={p.image} alt={p.name} loading="lazy" />
               <span className="emoji">{p.emoji}</span>
               {p.badge && <span className="badge">{p.badge}</span>}
               {p.oldPrice && (
@@ -192,30 +309,46 @@ export default function Home() {
             <div className="card-body">
               <p className="card-cat">{p.category}</p>
               <h3 onClick={() => setSelected(p)}>{p.name}</h3>
-              <p className="rating">★ {p.rating} <span>({p.reviews} reviews)</span></p>
+              <p className="rating">★ {p.rating} <span>({p.reviews} {t.reviews})</span></p>
               <p className="price">
                 {formatRs(p.price)}
                 {p.oldPrice && <s>{formatRs(p.oldPrice)}</s>}
               </p>
               <button className="btn gold full" onClick={() => addToCart(p)}>
-                🛒 Add to Cart
+                {t.addCart}
               </button>
             </div>
           </article>
         ))}
         {visible.length === 0 && (
-          <p className="empty">Koi product nahi mila — search badal kar dekho 🔍</p>
+          <p className="empty">{t.empty}</p>
         )}
       </section>
 
       <section className="why">
-        <h2>Kamran Mobile Store kyun?</h2>
+        <h2>{t.why}</h2>
         <div className="why-grid">
-          <div><span>✅</span><h3>PTA Approved</h3><p>Har phone official warranty aur PTA approval ke saath.</p></div>
-          <div><span>💵</span><h3>Cash on Delivery</h3><p>Pehle product check karo, phir paisay do. Koi risk nahi.</p></div>
-          <div><span>🚚</span><h3>Tez Delivery</h3><p>2-3 din me poore Pakistan me delivery, Rs 5,000+ par free.</p></div>
-          <div><span>↩️</span><h3>7-Day Replacement</h3><p>Product me masla ho to 7 din ke andar replacement.</p></div>
+          {t.whyCards.map(([icon, title, text]) => (
+            <div className="reveal" key={title}><span>{icon}</span><h3>{title}</h3><p>{text}</p></div>
+          ))}
         </div>
+      </section>
+
+      <section className="testimonials reveal">
+        <h2>{t.testimonials}</h2>
+        <div className="why-grid">
+          <div><span>⭐⭐⭐⭐⭐</span><p>"Phone bilkul original mila, delivery 2 din me ho gayi. Price bhi market se kam thi."</p><h3>— Ahmed, Lahore</h3></div>
+          <div><span>⭐⭐⭐⭐⭐</span><p>"Earbuds ki quality zabardast hai, WhatsApp par order karna bohat asaan tha."</p><h3>— Fatima, Karachi</h3></div>
+          <div><span>⭐⭐⭐⭐⭐</span><p>"Cash on delivery ki wajah se bharosa hua. Ab accessories yahin se leta hoon."</p><h3>— Bilal, Islamabad</h3></div>
+        </div>
+      </section>
+
+      <section className="newsletter reveal">
+        <h2>{t.newsletter}</h2>
+        <p>{t.newsletterSub}</p>
+        <a className="btn gold" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Assalam-o-Alaikum! Mujhe Kamran Mobile Store ki offers chahiye.")}`} target="_blank" rel="noreferrer">
+          💬 {t.subscribe}
+        </a>
       </section>
 
       <footer>
@@ -232,11 +365,12 @@ export default function Home() {
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <button className="close" onClick={() => setSelected(null)}>✕</button>
             <div className="modal-thumb" style={{ background: selected.gradient }}>
+              <img src={selected.image} alt={selected.name} />
               <span>{selected.emoji}</span>
             </div>
             <p className="card-cat">{selected.category}</p>
             <h2>{selected.name}</h2>
-            <p className="rating">★ {selected.rating} <span>({selected.reviews} reviews)</span></p>
+            <p className="rating">★ {selected.rating} <span>({selected.reviews} {t.reviews})</span></p>
             <p className="desc">{selected.desc}</p>
             <ul className="specs">
               {selected.specs.map((s) => (
@@ -255,7 +389,7 @@ export default function Home() {
                 setCartOpen(true);
               }}
             >
-              🛒 Add to Cart
+              {t.addCart}
             </button>
           </div>
         </div>
@@ -265,16 +399,16 @@ export default function Home() {
         <div className="overlay" onClick={() => setCartOpen(false)}>
           <aside className="drawer" onClick={(e) => e.stopPropagation()}>
             <div className="drawer-head">
-              <h2>🛒 Tumhara Cart</h2>
+              <h2>{t.yourCart}</h2>
               <button className="close" onClick={() => setCartOpen(false)}>✕</button>
             </div>
             {cartItems.length === 0 ? (
-              <p className="empty">Cart khaali hai — kuch add karo 🛍️</p>
+              <p className="empty">{t.cartEmpty}</p>
             ) : (
               <>
                 {cartItems.map(({ product: p, qty }) => (
                   <div className="cart-item" key={p.id}>
-                    <div className="cart-thumb" style={{ background: p.gradient }}>{p.emoji}</div>
+                    <div className="cart-thumb" style={{ background: p.gradient }}><img src={p.image} alt={p.name} /></div>
                     <div className="cart-info">
                       <b>{p.name}</b>
                       <span>{formatRs(p.price)}</span>
@@ -288,33 +422,33 @@ export default function Home() {
                   </div>
                 ))}
                 <div className="totals">
-                  <p><span>Subtotal</span><b>{formatRs(subtotal)}</b></p>
-                  <p><span>Delivery</span><b>{delivery === 0 ? "FREE" : formatRs(delivery)}</b></p>
+                  <p><span>{t.subtotal}</span><b>{formatRs(subtotal)}</b></p>
+                  <p><span>{t.delivery}</span><b>{delivery === 0 ? t.free : formatRs(delivery)}</b></p>
                   {delivery > 0 && (
                     <p className="hint">
                       Aur {formatRs(FREE_DELIVERY_OVER - subtotal)} ka order karo, delivery FREE!
                     </p>
                   )}
-                  <p className="grand"><span>Total</span><b>{formatRs(total)}</b></p>
+                  <p className="grand"><span>{t.total}</span><b>{formatRs(total)}</b></p>
                 </div>
                 {!checkout ? (
                   <button className="btn gold full" onClick={() => setCheckout(true)}>
-                    Checkout Karo →
+                    {t.checkout}
                   </button>
                 ) : (
                   <div className="form">
-                    <input placeholder="Tumhara naam" value={form.name}
+                    <input placeholder={t.name} value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })} />
-                    <input placeholder="Mobile number (03xx-xxxxxxx)" value={form.phone}
+                    <input placeholder={t.phone} value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-                    <input placeholder="City" value={form.city}
+                    <input placeholder={t.city} value={form.city}
                       onChange={(e) => setForm({ ...form, city: e.target.value })} />
-                    <textarea placeholder="Poora address" value={form.address}
+                    <textarea placeholder={t.address} value={form.address}
                       onChange={(e) => setForm({ ...form, address: e.target.value })} />
                     <button className="btn gold full" onClick={placeOrder}>
-                      💬 WhatsApp Par Order Bhejo
+                      {t.orderWhatsApp}
                     </button>
-                    <p className="hint">Payment delivery par hogi (Cash on Delivery) 💵</p>
+                    <p className="hint">{t.cod}</p>
                   </div>
                 )}
               </>
