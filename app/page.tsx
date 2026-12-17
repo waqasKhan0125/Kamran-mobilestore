@@ -222,6 +222,7 @@ export default function Home() {
             aria-label="Search products"
           />
         </div>
+        <button className="theme-toggle" aria-label="Toggle dark mode" onClick={() => { const next = theme === "light" ? "dark" : "light"; setTheme(next); try { localStorage.setItem("kms-theme", next); } catch {} }}>{theme === "light" ? "🌙" : "☀️"}</button>
         <div className="lang-toggle" role="group" aria-label="Language">
           <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>EN</button>
           <button className={lang === "ur" ? "on" : ""} onClick={() => setLang("ur")}>اردو</button>
