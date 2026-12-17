@@ -376,9 +376,9 @@ export default function Home() {
       <section className="testimonials reveal">
         <h2>{t.testimonials}</h2>
         <div className="why-grid">
-          <div><span>⭐⭐⭐⭐⭐</span><p>"The phone was 100% original and delivered in 2 days. Price was lower than the market."</p><h3>— Ahmed, Lahore</h3></div>
-          <div><span>⭐⭐⭐⭐⭐</span><p>"Excellent earbuds quality, and ordering on WhatsApp was very easy."</p><h3>— Fatima, Karachi</h3></div>
-          <div><span>⭐⭐⭐⭐⭐</span><p>"Cash on delivery built my trust. Now I buy all accessories from here."</p><h3>— Bilal, Islamabad</h3></div>
+          <div><span>⭐⭐⭐⭐⭐</span><p>{lang === "ur" ? "\"فون بالکل اصل ملا، ڈیلیوری دو دن میں ہو گئی۔ قیمت بھی مارکیٹ سے کم تھی۔\"" : "\"The phone was 100% original and delivered in 2 days. Price was lower than the market.\""}</p><h3>— Ahmed, Lahore</h3></div>
+          <div><span>⭐⭐⭐⭐⭐</span><p>{lang === "ur" ? "\"ایئربڈز کی کوالٹی شاندار ہے، واٹس ایپ پر آرڈر کرنا بہت آسان تھا۔\"" : "\"Excellent earbuds quality, and ordering on WhatsApp was very easy.\""}</p><h3>— Fatima, Karachi</h3></div>
+          <div><span>⭐⭐⭐⭐⭐</span><p>{lang === "ur" ? "\"کیش آن ڈیلیوری سے بھروسہ ہوا۔ اب تمام لوازمات یہیں سے لیتا ہوں۔\"" : "\"Cash on delivery built my trust. Now I buy all accessories from here.\""}</p><h3>— Bilal, Islamabad</h3></div>
         </div>
       </section>
 

@@ -434,3 +434,5 @@ main[data-theme="dark"] .modal,main[data-theme="dark"] .drawer{background:#101a2
 main[data-theme="dark"] .flash{color:#e8eef4}
 main[data-theme="dark"] .hero-price{background:#101a25;color:#fff}
 main[data-theme="dark"] .hero-art .float{background:rgba(16,26,37,.8);color:#e8eef4}
+main[data-theme="dark"] .price s,main[data-theme="dark"] .reviews,main[data-theme="dark"] .rating span{color:#8fa6bc}
+main[data-theme="dark"] .card-cat{color:#38bdf8}
