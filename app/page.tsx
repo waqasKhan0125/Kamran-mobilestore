@@ -146,12 +146,49 @@ export default function Home() {
     return () => ob.disconnect();
   }, []);
 
+  useEffect(() => {
+    const cards = document.querySelectorAll<HTMLElement>(".card");
+    const cleanups: (() => void)[] = [];
+    cards.forEach((card) => {
+      const move = (e: MouseEvent) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--rx", `${(0.5 - y) * 10}deg`);
+        card.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
+        card.style.setProperty("--mx", `${x * 100}%`);
+        card.style.setProperty("--my", `${y * 100}%`);
+      };
+      const leave = () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); };
+      card.addEventListener("mousemove", move);
+      card.addEventListener("mouseleave", leave);
+      cleanups.push(() => { card.removeEventListener("mousemove", move); card.removeEventListener("mouseleave", leave); });
+    });
+    return () => cleanups.forEach((f) => f());
+  }, [visible]);
+
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(""), 2600);
   };
 
   const addToCart = (p: Product) => {
+    try {
+      const btn = document.activeElement as HTMLElement;
+      const cartBtn = document.querySelector(".cart-btn") as HTMLElement;
+      if (btn && cartBtn) {
+        const a = btn.getBoundingClientRect(), b = cartBtn.getBoundingClientRect();
+        const dot = document.createElement("div");
+        dot.className = "fly-dot";
+        dot.style.left = `${a.left + a.width / 2}px`;
+        dot.style.top = `${a.top}px`;
+        document.body.appendChild(dot);
+        dot.animate([
+          { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+          { transform: `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - a.top - 90}px) scale(1.25)`, opacity: 1, offset: 0.55 },
+          { transform: `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - a.top}px) scale(0.35)`, opacity: 0.9 },
+        ], { duration: 820, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => dot.remove();
+      }
+    } catch {}
     setCart((c) => ({ ...c, [p.id]: (c[p.id] || 0) + 1 }));
     showToast(`✅ ${p.name} ${t.added}`);
   };
