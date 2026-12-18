@@ -146,26 +146,6 @@ export default function Home() {
     return () => ob.disconnect();
   }, []);
 
-  useEffect(() => {
-    const cards = document.querySelectorAll<HTMLElement>(".card");
-    const cleanups: (() => void)[] = [];
-    cards.forEach((card) => {
-      const move = (e: MouseEvent) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        card.style.setProperty("--rx", `${(0.5 - y) * 10}deg`);
-        card.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
-        card.style.setProperty("--mx", `${x * 100}%`);
-        card.style.setProperty("--my", `${y * 100}%`);
-      };
-      const leave = () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); };
-      card.addEventListener("mousemove", move);
-      card.addEventListener("mouseleave", leave);
-      cleanups.push(() => { card.removeEventListener("mousemove", move); card.removeEventListener("mouseleave", leave); });
-    });
-    return () => cleanups.forEach((f) => f());
-  }, [visible]);
-
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(""), 2600);
@@ -222,6 +202,26 @@ export default function Home() {
     if (sort === "popular") list = [...list].sort((a, b) => b.reviews - a.reviews);
     return list;
   }, [query, category, sort]);
+
+  useEffect(() => {
+    const cards = document.querySelectorAll<HTMLElement>(".card");
+    const cleanups: (() => void)[] = [];
+    cards.forEach((card) => {
+      const move = (e: MouseEvent) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--rx", `${(0.5 - y) * 10}deg`);
+        card.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
+        card.style.setProperty("--mx", `${x * 100}%`);
+        card.style.setProperty("--my", `${y * 100}%`);
+      };
+      const leave = () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); };
+      card.addEventListener("mousemove", move);
+      card.addEventListener("mouseleave", leave);
+      cleanups.push(() => { card.removeEventListener("mousemove", move); card.removeEventListener("mouseleave", leave); });
+    });
+    return () => cleanups.forEach((f) => f());
+  }, [visible]);
 
   const placeOrder = () => {
     if (!form.name || !form.phone || !form.city || !form.address) {
