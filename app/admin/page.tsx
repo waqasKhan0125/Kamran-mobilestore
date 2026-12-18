@@ -86,6 +86,12 @@ export default function Admin() {
         </div>
       </header>
       {msg && <p className="admin-msg">{msg}</p>}
+      <div className="admin-stats">
+        <div><b>{products.length}</b><span>Total Products</span></div>
+        <div><b>{orders.length}</b><span>Orders</span></div>
+        <div><b>{products.filter((x) => x.oldPrice).length}</b><span>On Sale</span></div>
+        <div><b>{new Set(products.map((x) => x.category)).size}</b><span>Categories</span></div>
+      </div>
       <div className="admin-tabs">
         <button className={tab === "products" ? "on" : ""} onClick={() => setTab("products")}>Products ({products.length})</button>
         <button className={tab === "orders" ? "on" : ""} onClick={() => setTab("orders")}>Orders ({orders.length})</button>

@@ -101,7 +101,7 @@ export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const t = T[lang];
-  const [countdown, setCountdown] = useState("");
+  const [countdown, setCountdown] = useState("09:00:00");
   const [products, setProducts] = useState<Product[]>(PRODUCTS);
   const [wish, setWish] = useState<number[]>([]);
   const [slide, setSlide] = useState(0);
