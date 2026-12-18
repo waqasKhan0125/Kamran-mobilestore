@@ -144,7 +144,7 @@ export default function Home() {
     );
     els.forEach((el) => ob.observe(el));
     return () => ob.disconnect();
-  }, []);
+  }, [category, query, sort]);
 
   const showToast = (msg: string) => {
     setToast(msg);
