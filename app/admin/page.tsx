@@ -103,7 +103,23 @@ export default function Admin() {
               <input placeholder="Price (Rs)" type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} />
               <input placeholder="Old price (optional)" type="number" value={form.oldPrice} onChange={(e) => setForm({ ...form, oldPrice: e.target.value })} />
               <input placeholder="Badge (optional, e.g. NEW)" value={form.badge} onChange={(e) => setForm({ ...form, badge: e.target.value })} />
-              <input placeholder="Image URL (optional)" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} />
+              <input placeholder="Image URL (optional)" value={form.image.startsWith("data:") ? "" : form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} />
+              <label className="admin-upload">
+                {form.image.startsWith("data:") ? "✓ Photo upload ho gayi — badalne ke liye click karo" : "📸 Product ki photo upload karo"}
+                <input type="file" accept="image/*" hidden onChange={(e) => {
+                  const f = e.target.files?.[0]; if (!f) return;
+                  const img = new Image();
+                  img.onload = () => {
+                    const c = document.createElement("canvas");
+                    const scale = Math.min(1, 900 / img.width);
+                    c.width = img.width * scale; c.height = img.height * scale;
+                    c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height);
+                    setForm((v) => ({ ...v, image: c.toDataURL("image/jpeg", 0.82) }));
+                  };
+                  img.src = URL.createObjectURL(f);
+                }} />
+              </label>
+              {form.image && <img className="admin-preview" src={form.image} alt="Preview" />}
               <input placeholder="Description" value={form.desc} onChange={(e) => setForm({ ...form, desc: e.target.value })} />
             </div>
             <button className="admin-primary" onClick={addProduct}>+ Product Add Karo</button>
@@ -113,7 +129,21 @@ export default function Admin() {
             <h2>Products list</h2>
             {products.map((p) => (
               <div className="admin-row" key={p.id}>
-                <img src={p.image} alt="" />
+<label className="admin-thumb-change" title="Photo badlo">
+                  <img src={p.image} alt="" />
+                  <input type="file" accept="image/*" hidden onChange={(e) => {
+                    const f = e.target.files?.[0]; if (!f) return;
+                    const img = new Image();
+                    img.onload = () => {
+                      const c = document.createElement("canvas");
+                      const scale = Math.min(1, 900 / img.width);
+                      c.width = img.width * scale; c.height = img.height * scale;
+                      c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height);
+                      save(products.map((x) => x.id === p.id ? { ...x, image: c.toDataURL("image/jpeg", 0.82) } : x));
+                    };
+                    img.src = URL.createObjectURL(f);
+                  }} />
+                </label>
                 <div className="admin-row-info">
                   <b>{p.name}</b>
                   <span>{p.category}</span>
