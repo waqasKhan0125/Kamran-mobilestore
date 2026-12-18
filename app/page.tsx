@@ -102,6 +102,8 @@ export default function Home() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const t = T[lang];
   const [countdown, setCountdown] = useState("");
+  const [wish, setWish] = useState<number[]>([]);
+  const [slide, setSlide] = useState(0);
   const [form, setForm] = useState({ name: "", phone: "", city: "", address: "" });
 
   useEffect(() => {
@@ -118,6 +120,11 @@ export default function Home() {
       localStorage.setItem("kms-cart", JSON.stringify(cart));
     } catch {}
   }, [cart]);
+
+  useEffect(() => {
+    const iv = setInterval(() => setSlide((v) => (v + 1) % 3), 4200);
+    return () => clearInterval(iv);
+  }, []);
 
   useEffect(() => {
     const end = Date.now() + 1000 * 60 * 60 * 9;
@@ -263,7 +270,7 @@ export default function Home() {
         <div className="hero-art" aria-hidden="true">
           <img
             className="hero-img"
-            src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80"
+            src={["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=900&q=80"][slide]} key={slide}
             alt=""
           />
           <div className="float f1">🎧</div>
@@ -280,6 +287,10 @@ export default function Home() {
       </div>
 
       
+      <div className="brand-marquee" aria-hidden="true"><div className="brand-track">
+        {["SAMSUNG","APPLE","REDMI","INFINIX","OPPO","VIVO","REALME","TECNO","SAMSUNG","APPLE","REDMI","INFINIX","OPPO","VIVO","REALME","TECNO"].map((b,i)=>(<span key={i}>{b}</span>))}
+      </div></div>
+
       <section className="bento reveal">
         <h2>{lang === "ur" ? "نمایاں خصوصیات" : "Highlights"}</h2>
         <div className="bento-grid">
@@ -338,6 +349,10 @@ export default function Home() {
             <button className="thumb" style={{ background: p.gradient }} onClick={() => setSelected(p)}>
               <img src={p.image} alt={p.name} loading="lazy" />
               <span className="emoji">{p.emoji}</span>
+              <span className={wish.includes(p.id) ? "heart on" : "heart"} role="button" aria-label="Wishlist"
+                onClick={(e) => { e.stopPropagation(); setWish((w) => w.includes(p.id) ? w.filter((x) => x !== p.id) : [...w, p.id]); showToast(wish.includes(p.id) ? "💔 Removed from wishlist" : "❤️ Added to wishlist"); }}>
+                {wish.includes(p.id) ? "♥" : "♡"}
+              </span>
               {p.badge && <span className="badge">{p.badge}</span>}
               {p.oldPrice && (
                 <span className="off">
@@ -353,6 +368,8 @@ export default function Home() {
                 {formatRs(p.price)}
                 {p.oldPrice && <s>{formatRs(p.oldPrice)}</s>}
               </p>
+              <div className="stock"><i style={{ width: `${35 + ((p.id * 13) % 55)}%` }} /></div>
+              <p className="stock-txt">{lang === "ur" ? "جلدی کریں — اسٹاک محدود ہے" : "Hurry — limited stock"}</p>
               <button className="btn gold full" onClick={() => addToCart(p)}>
                 {t.addCart}
               </button>
@@ -362,6 +379,17 @@ export default function Home() {
         {visible.length === 0 && (
           <p className="empty">{t.empty}</p>
         )}
+      </section>
+
+      <section className="promo-grid reveal">
+        <a className="promo promo-blue" href="#products">
+          <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80" alt="" />
+          <div><small>{lang === "ur" ? "محدود وقت آفر" : "Limited Time Offer"}</small><h3>{lang === "ur" ? "موبائلز پر 36% تک رعایت" : "Up to 36% OFF Mobiles"}</h3><span>{lang === "ur" ? "ابھی خریدیں ←" : "Shop Now →"}</span></div>
+        </a>
+        <a className="promo promo-dark" href="#products">
+          <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=1000&q=80" alt="" />
+          <div><small>{lang === "ur" ? "گیمنگ زون" : "Gaming Zone"}</small><h3>{lang === "ur" ? "ایئربڈز صرف 3,499 روپے سے" : "Earbuds from Rs 3,499"}</h3><span>{lang === "ur" ? "ابھی خریدیں ←" : "Shop Now →"}</span></div>
+        </a>
       </section>
 
       <section className="why">
@@ -390,6 +418,8 @@ export default function Home() {
         </a>
       </section>
 
+      <a className="wa-float" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer" aria-label="WhatsApp">💬</a>
+      <button className="to-top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑</button>
       <footer>
         <div className="footer-cols">
           <div><h4>{lang === "ur" ? "موبائل" : "Mobiles"}</h4><a href="#products">Samsung</a><a href="#products">Redmi</a><a href="#products">iPhone</a><a href="#products">Infinix</a></div>
