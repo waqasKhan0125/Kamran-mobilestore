@@ -21,30 +21,30 @@ const T = {
     lead: "PTA approved phones, earbuds, smart watches and accessories — order from home, pay on delivery.",
     shop: "Start Shopping ↓",
     whatsapp: "WhatsApp Us",
-    trust: ["✅ PTA Approved", "🚚 Fast Delivery", "💵 Cash on Delivery", "↩️ 7-Day Replacement"],
+    trust: ["PTA Approved", "Fast Delivery", "Cash on Delivery", "7-Day Replacement"],
     cats: { All: "🛍️ All", Mobiles: "Mobiles", Earbuds: "Earbuds", Watches: "Watches", Chargers: "Chargers", Covers: "Covers" },
     sortPopular: "Most popular", sortLow: "Price: low → high", sortHigh: "Price: high → low", sortRating: "Rating",
-    addCart: "🛒 Add to Cart",
+    addCart: "Add to Cart",
     reviews: "reviews",
     empty: "No product found — try a different search 🔍",
-    flash: "⚡ Flash Sale ends in",
+    flash: "Flash Sale ends in",
     why: "Why Kamran Mobile Store?",
     whyCards: [
-      ["✅", "PTA Approved", "Every phone with official warranty and PTA approval."],
-      ["💵", "Cash on Delivery", "Check the product first, then pay. Zero risk."],
-      ["🚚", "Fast Delivery", "2-3 days across Pakistan, free over Rs 5,000."],
-      ["↩️", "7-Day Replacement", "Any issue? Replacement within 7 days."],
+      ["01", "PTA Approved", "Every phone with official warranty and PTA approval."],
+      ["02", "Cash on Delivery", "Check the product first, then pay. Zero risk."],
+      ["03", "Fast Delivery", "2-3 days across Pakistan, free over Rs 5,000."],
+      ["04", "7-Day Replacement", "Any issue? Replacement within 7 days."],
     ],
     testimonials: "What customers say",
     newsletter: "Get offers first!",
     newsletterSub: "New deals and discounts, straight to your WhatsApp.",
     subscribe: "Subscribe",
-    yourCart: "🛒 Your Cart",
+    yourCart: "Your Cart",
     cartEmpty: "Cart is empty — add something 🛍️",
     subtotal: "Subtotal", delivery: "Delivery", free: "FREE", total: "Total",
     checkout: "Checkout →",
     orderWhatsApp: "💬 Order on WhatsApp",
-    cod: "Payment on delivery (Cash on Delivery) 💵",
+    cod: "Payment on delivery (Cash on Delivery)",
     added: "added to cart",
     fillDetails: "⚠️ Please fill all details first",
     name: "Your name", phone: "Mobile number (03xx-xxxxxxx)", city: "City", address: "Full address",
@@ -59,30 +59,30 @@ const T = {
     lead: "پی ٹی اے منظور شدہ فون، ایئربڈز، اسمارٹ واچ اور لوازمات — گھر بیٹھے آرڈر کریں، پیسے ڈیلیوری پر دیں۔",
     shop: "خریداری شروع کریں ↓",
     whatsapp: "واٹس ایپ کریں",
-    trust: ["✅ پی ٹی اے منظور شدہ", "🚚 تیز ڈیلیوری", "💵 کیش آن ڈیلیوری", "↩️ 7 دن تبدیلی"],
+    trust: ["پی ٹی اے منظور شدہ", "تیز ڈیلیوری", "کیش آن ڈیلیوری", "7 دن تبدیلی"],
     cats: { All: "🛍️ سب", Mobiles: "موبائل", Earbuds: "ایئربڈز", Watches: "واچ", Chargers: "چارجر", Covers: "کور" },
     sortPopular: "سب سے مقبول", sortLow: "قیمت: کم → زیادہ", sortHigh: "قیمت: زیادہ → کم", sortRating: "ریٹنگ",
-    addCart: "🛒 ٹوکری میں ڈالیں",
+    addCart: "ٹوکری میں ڈالیں",
     reviews: "جائزے",
     empty: "کوئی پروڈکٹ نہیں ملا — تلاش بدل کر دیکھیں 🔍",
-    flash: "⚡ فلیش سیل ختم ہونے میں",
+    flash: "فلیش سیل ختم ہونے میں",
     why: "کامران موبائل اسٹور کیوں؟",
     whyCards: [
-      ["✅", "پی ٹی اے منظور شدہ", "ہر فون آفیشل وارنٹی اور پی ٹی اے منظوری کے ساتھ۔"],
-      ["💵", "کیش آن ڈیلیوری", "پہلے پروڈکٹ چیک کریں، پھر پیسے دیں۔ کوئی خطرہ نہیں۔"],
-      ["🚚", "تیز ڈیلیوری", "پورے پاکستان میں 2-3 دن، 5,000 سے زیادہ پر مفت۔"],
-      ["↩️", "7 دن تبدیلی", "کوئی مسئلہ ہو تو 7 دن کے اندر تبدیلی۔"],
+      ["01", "پی ٹی اے منظور شدہ", "ہر فون آفیشل وارنٹی اور پی ٹی اے منظوری کے ساتھ۔"],
+      ["02", "کیش آن ڈیلیوری", "پہلے پروڈکٹ چیک کریں، پھر پیسے دیں۔ کوئی خطرہ نہیں۔"],
+      ["03", "تیز ڈیلیوری", "پورے پاکستان میں 2-3 دن، 5,000 سے زیادہ پر مفت۔"],
+      ["04", "7 دن تبدیلی", "کوئی مسئلہ ہو تو 7 دن کے اندر تبدیلی۔"],
     ],
     testimonials: "گاہک کیا کہتے ہیں",
     newsletter: "آفرز سب سے پہلے پائیں!",
     newsletterSub: "نئی ڈیلز اور ڈسکاؤنٹ، سیدھا آپ کے واٹس ایپ پر۔",
     subscribe: "شامل ہوں",
-    yourCart: "🛒 آپ کی ٹوکری",
+    yourCart: "آپ کی ٹوکری",
     cartEmpty: "ٹوکری خالی ہے — کچھ شامل کریں 🛍️",
     subtotal: "ذیلی کل", delivery: "ڈیلیوری", free: "مفت", total: "کل",
     checkout: "چیک آؤٹ کریں ←",
     orderWhatsApp: "💬 واٹس ایپ پر آرڈر کریں",
-    cod: "ادائیگی ڈیلیوری پر ہوگی (کیش آن ڈیلیوری) 💵",
+    cod: "ادائیگی ڈیلیوری پر ہوگی (کیش آن ڈیلیوری)",
     added: "ٹوکری میں شامل ہو گیا",
     fillDetails: "⚠️ پہلے تمام تفصیلات بھریں",
     name: "آپ کا نام", phone: "موبائل نمبر", city: "شہر", address: "مکمل پتہ",
@@ -203,7 +203,7 @@ export default function Home() {
       `Delivery: ${delivery === 0 ? "FREE" : formatRs(delivery)}`,
       `Total (Cash on Delivery): ${formatRs(total)}`,
       "",
-      `Naam: ${form.name}`,
+      `Name: ${form.name}`,
       `Phone: ${form.phone}`,
       `City: ${form.city}`,
       `Address: ${form.address}`,
@@ -214,7 +214,7 @@ export default function Home() {
   return (
     <main dir={lang === "ur" ? "rtl" : "ltr"} data-theme={theme} className={lang === "ur" ? "urdu" : ""}>
       <div className="topbar">
-        🚚 {t.topbar}
+        {t.topbar}
       </div>
 
       <header className="header">
@@ -235,7 +235,7 @@ export default function Home() {
           <button className={lang === "ur" ? "on" : ""} onClick={() => setLang("ur")}>اردو</button>
         </div>
         <button className="cart-btn" onClick={() => setCartOpen(true)}>
-          🛒 {t.cart} {cartCount > 0 && <em>{cartCount}</em>}
+          {t.cart} {cartCount > 0 && <em>{cartCount}</em>}
         </button>
       </header>
 
@@ -276,7 +276,7 @@ export default function Home() {
           <div className="float f1">🎧</div>
           <div className="float f2">⌚</div>
           <div className="float f3">⚡</div>
-          <div className="hero-price">Rs 4,499 <s>Rs 6,999</s></div>
+          <div className="hero-price">{["Rs 32,999","Rs 4,499","Rs 5,999"][slide]} <s>{["Rs 37,999","Rs 6,999","Rs 8,999"][slide]}</s></div>
         </div>
       </section>
 
@@ -383,7 +383,7 @@ export default function Home() {
 
       <section className="promo-grid reveal">
         <a className="promo promo-blue" href="#products">
-          <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80" alt="" />
+          <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=1000&q=80" alt="" />
           <div><small>{lang === "ur" ? "محدود وقت آفر" : "Limited Time Offer"}</small><h3>{lang === "ur" ? "موبائلز پر 36% تک رعایت" : "Up to 36% OFF Mobiles"}</h3><span>{lang === "ur" ? "ابھی خریدیں ←" : "Shop Now →"}</span></div>
         </a>
         <a className="promo promo-dark" href="#products">
@@ -404,9 +404,9 @@ export default function Home() {
       <section className="testimonials reveal">
         <h2>{t.testimonials}</h2>
         <div className="why-grid">
-          <div><span>⭐⭐⭐⭐⭐</span><p>{lang === "ur" ? "\"فون بالکل اصل ملا، ڈیلیوری دو دن میں ہو گئی۔ قیمت بھی مارکیٹ سے کم تھی۔\"" : "\"The phone was 100% original and delivered in 2 days. Price was lower than the market.\""}</p><h3>— Ahmed, Lahore</h3></div>
-          <div><span>⭐⭐⭐⭐⭐</span><p>{lang === "ur" ? "\"ایئربڈز کی کوالٹی شاندار ہے، واٹس ایپ پر آرڈر کرنا بہت آسان تھا۔\"" : "\"Excellent earbuds quality, and ordering on WhatsApp was very easy.\""}</p><h3>— Fatima, Karachi</h3></div>
-          <div><span>⭐⭐⭐⭐⭐</span><p>{lang === "ur" ? "\"کیش آن ڈیلیوری سے بھروسہ ہوا۔ اب تمام لوازمات یہیں سے لیتا ہوں۔\"" : "\"Cash on delivery built my trust. Now I buy all accessories from here.\""}</p><h3>— Bilal, Islamabad</h3></div>
+          <div><span>★★★★★</span><p>{lang === "ur" ? "\"فون بالکل اصل ملا، ڈیلیوری دو دن میں ہو گئی۔ قیمت بھی مارکیٹ سے کم تھی۔\"" : "\"The phone was 100% original and delivered in 2 days. Price was lower than the market.\""}</p><h3>— Ahmed, Lahore</h3></div>
+          <div><span>★★★★★</span><p>{lang === "ur" ? "\"ایئربڈز کی کوالٹی شاندار ہے، واٹس ایپ پر آرڈر کرنا بہت آسان تھا۔\"" : "\"Excellent earbuds quality, and ordering on WhatsApp was very easy.\""}</p><h3>— Fatima, Karachi</h3></div>
+          <div><span>★★★★★</span><p>{lang === "ur" ? "\"کیش آن ڈیلیوری سے بھروسہ ہوا۔ اب تمام لوازمات یہیں سے لیتا ہوں۔\"" : "\"Cash on delivery built my trust. Now I buy all accessories from here.\""}</p><h3>— Bilal, Islamabad</h3></div>
         </div>
       </section>
 
@@ -432,7 +432,7 @@ export default function Home() {
           WhatsApp: <a href={`https://wa.me/${WHATSAPP}`}>0332 9247214</a> · Email:{" "}
           <a href="mailto:muhammadwaqasmahsood@gmail.com">muhammadwaqasmahsood@gmail.com</a>
         </p>
-        <p className="muted">© {new Date().getFullYear()} Kamran Mobile Store — Made with 💚💛 in Pakistan</p>
+        <p className="muted">© {new Date().getFullYear()} Kamran Mobile Store — Made in Pakistan</p>
       </footer>
 
       {selected && (
@@ -449,7 +449,7 @@ export default function Home() {
             <p className="desc">{selected.desc}</p>
             <ul className="specs">
               {selected.specs.map((s) => (
-                <li key={s}>✓ {s}</li>
+                <li key={s}>{s}</li>
               ))}
             </ul>
             <p className="price big">

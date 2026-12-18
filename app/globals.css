@@ -271,3 +271,18 @@ main[data-theme="dark"] .stats-row span{color:#9db2c8}
  .thumb img{height:170px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* v2.1 flaw fixes */
+main.urdu h1{line-height:1.85;font-size:clamp(2.1rem,4.4vw,3.4rem)}
+main.urdu .lead{margin-top:8px}
+.cats{background:#fff}
+main[data-theme="dark"] .cats{background:#0a101c}
+.header{background:rgba(255,255,255,.94)}
+main[data-theme="dark"] .header{background:rgba(10,16,28,.94)}
+.chapter{font-size:clamp(2.6rem,7vw,5.5rem);padding-top:36px}
+.card{display:flex;flex-direction:column}
+.card-body{display:flex;flex-direction:column;flex:1}
+.card-body .price{margin-top:auto;padding-top:10px}
+.why-grid span{font-size:.95rem;font-weight:700;color:var(--blue);letter-spacing:.1em}
+.cart-info h4{display:block}
+.cart-info p{display:block;margin-top:5px}
