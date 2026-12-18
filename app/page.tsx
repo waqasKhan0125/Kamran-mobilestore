@@ -102,6 +102,7 @@ export default function Home() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const t = T[lang];
   const [countdown, setCountdown] = useState("");
+  const [products, setProducts] = useState<Product[]>(PRODUCTS);
   const [wish, setWish] = useState<number[]>([]);
   const [slide, setSlide] = useState(0);
   const [form, setForm] = useState({ name: "", phone: "", city: "", address: "" });
@@ -110,6 +111,8 @@ export default function Home() {
     try {
       const savedTheme = localStorage.getItem("kms-theme");
       if (savedTheme === "dark") setTheme("dark");
+      const savedProducts = localStorage.getItem("kms-products");
+      if (savedProducts) { const parsed = JSON.parse(savedProducts); if (Array.isArray(parsed) && parsed.length) setProducts(parsed); }
       const saved = localStorage.getItem("kms-cart");
       if (saved) setCart(JSON.parse(saved));
     } catch {}
@@ -182,7 +185,7 @@ export default function Home() {
     });
 
   const cartItems = Object.entries(cart)
-    .map(([id, qty]) => ({ product: PRODUCTS.find((p) => p.id === +id)!, qty }))
+    .map(([id, qty]) => ({ product: products.find((p) => p.id === +id)!, qty }))
     .filter((i) => i.product);
 
   const subtotal = cartItems.reduce((s, i) => s + i.product.price * i.qty, 0);
@@ -191,7 +194,7 @@ export default function Home() {
   const cartCount = cartItems.reduce((s, i) => s + i.qty, 0);
 
   const visible = useMemo(() => {
-    let list = PRODUCTS.filter(
+    let list = products.filter(
       (p) =>
         (category === "All" || p.category === category) &&
         p.name.toLowerCase().includes(query.toLowerCase())
@@ -201,7 +204,7 @@ export default function Home() {
     if (sort === "rating") list = [...list].sort((a, b) => b.rating - a.rating);
     if (sort === "popular") list = [...list].sort((a, b) => b.reviews - a.reviews);
     return list;
-  }, [query, category, sort]);
+  }, [query, category, sort, products]);
 
   useEffect(() => {
     const cards = document.querySelectorAll<HTMLElement>(".card");
@@ -245,6 +248,11 @@ export default function Home() {
       `City: ${form.city}`,
       `Address: ${form.address}`,
     ].join("\n");
+    try {
+      const orders = JSON.parse(localStorage.getItem("kms-orders") || "[]");
+      orders.unshift({ date: new Date().toISOString(), name: form.name, phone: form.phone, city: form.city, address: form.address, total, items: lines });
+      localStorage.setItem("kms-orders", JSON.stringify(orders));
+    } catch {}
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
