@@ -474,3 +474,48 @@ main[data-theme="dark"] .hero-img{border-color:#16283f}
 .admin-stats span{color:var(--mut);font-size:.86rem;font-weight:500}
 .admin-login{border:0;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,#0071e3,#38bdf8,#f5c542) border-box;border:2px solid transparent}
 @media (max-width:700px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-head{padding:24px}}
+
+/* ---------- final responsive layer ---------- */
+html,body{overflow-x:hidden;max-width:100%}
+*{min-width:0}
+@media (max-width:860px){
+ .hero::before{inset:-20px 0 auto;height:520px}
+ .hero-art::before{inset:6% 2% -2% 6%}
+ .cats{top:0}
+}
+@media (max-width:640px){
+ .header{row-gap:10px}
+ .logo{flex:1}
+ .search{order:5;flex-basis:100%}
+ .cats{top:0;padding:10px 12px}
+ .hero{padding:34px 16px 40px;text-align:center}
+ .kicker{margin-inline:auto}
+ .lead{margin-inline:auto}
+ .hero-actions{justify-content:center}
+ .trust{justify-content:center}
+ .hero-img{height:300px}
+ .hero-price{inset-inline-start:14px;bottom:14px;padding:10px 14px;font-size:.92rem}
+ .flash{text-align:center}
+ .brand-track{gap:44px}
+ .brand-track span{font-size:1rem}
+ .bento-grid{gap:12px}
+ .stats-row{grid-template-columns:1fr 1fr}
+ .chapter{font-size:2.9rem}
+ .grid{gap:11px;padding-inline:12px}
+ .card-body h3{font-size:.9rem}
+ .promo{min-height:200px}
+ .newsletter h2{font-size:1.6rem}
+ .footer-cols{grid-template-columns:1fr 1fr}
+ .drawer{width:min(92vw,400px)}
+ .modal-wrap{padding:12px}
+ .admin-head h1{font-size:1.55rem}
+ .admin-login{margin:8vh 14px;padding:30px 22px}
+}
+@media (max-width:400px){
+ .grid{grid-template-columns:1fr 1fr;gap:9px;padding-inline:10px}
+ .thumb img{height:118px}
+ .card-body{padding:11px}
+ .btn.full{font-size:.84rem;padding:10px 4px}
+ .footer-cols{grid-template-columns:1fr}
+ .hero-actions .btn{flex-basis:100%}
+}
