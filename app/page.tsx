@@ -130,9 +130,14 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const end = Date.now() + 1000 * 60 * 60 * 9;
+    const nextMidnightPKT = () => {
+      const now = new Date();
+      const pkt = new Date(now.getTime() + 5 * 3600000);
+      const end = Date.UTC(pkt.getUTCFullYear(), pkt.getUTCMonth(), pkt.getUTCDate() + 1) - 5 * 3600000;
+      return end;
+    };
     const iv = setInterval(() => {
-      const d = Math.max(0, end - Date.now());
+      const d = Math.max(0, nextMidnightPKT() - Date.now());
       const h = Math.floor(d / 3600000), m = Math.floor((d % 3600000) / 60000), sec = Math.floor((d % 60000) / 1000);
       setCountdown(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`);
     }, 1000);
